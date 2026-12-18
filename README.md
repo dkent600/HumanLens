@@ -1,6 +1,6 @@
 # Human Lens
 
-Full-stack web app wrapping a bounded, testable LLM pipeline for open-ended qualitative analysis: staged contracts between components, empirical calibration to reduce output variance, and a client-safe boundary enforced through to the human-review UI. Modeled on an existing DEI consultancy.
+Full-stack web app built around a multi-stage LLM pipeline for open-ended qualitative analysis: explicit contracts between stages, prompts calibrated against a real model, and a client-safe boundary that keeps internal findings out of the browser. A self-directed project modeled on the published practice of an existing DEI consultancy.
 
 **"Human Lens" is an internal working name.** It has not been cleared for use and may not ultimately be available — treat it as a placeholder, not a settled product name. It is fine in code, in the npm scope (`@humanlens/*`), and in internal docs; it should not go in front of a client or anywhere public as though it were decided. A rename would touch the package scope and the repo name, so keep it out of anything that would make changing it expensive.
 
@@ -42,7 +42,8 @@ npm install      # run once at the repo root; installs all workspaces
 ## Run it locally
 
 ```bash
-npm run dev      # builds the backend, then starts BOTH servers:
+npm run build    # needed before the first run and after backend changes
+npm run dev      # starts BOTH servers (it does not build the backend):
                  #   backend (Fastify)  → http://localhost:3000  (API + /docs)
                  #   frontend (Vite)    → http://localhost:9000
 ```
@@ -66,12 +67,13 @@ GET http://localhost:3000/engagements/eng:fixture-listening-brief/brief
 ### Run a server on its own
 
 ```bash
-npm run dev:backend     # Fastify only (builds, then runs from dist/)
+npm run dev:backend     # Fastify only (runs the existing build from dist/)
 npm run dev:frontend    # Vite only
 ```
 
-> The backend dev script builds once and runs; it is not hot-reload. Re-run after backend
-> changes.
+> `npm run dev` and `npm run dev:backend` run the backend from its last build. They don't
+> build it, and the backend has no hot reload. Run `npm run build` before the first run. After
+> backend changes, run it again and restart the server.
 
 ## Test, lint, build
 
@@ -82,7 +84,7 @@ npm run test --workspace @humanlens/frontend
 
 npm run lint             # eslint + stylelint, repo-wide
 
-npm run build            # tsc build of shared + backend
+npm run build            # all three packages: tsc for shared + backend, Vite for frontend
 npm run build --workspace @humanlens/frontend   # Vite production build of the web app
 ```
 
@@ -152,8 +154,10 @@ the folder has a real skill.
 
 ## What works today (V1, in progress)
 
-The first full-stack **read slice** is live: a seeded fixture engagement → `GET …/brief` runs
-the staged lens pipeline and returns the **client-safe layer only** → the Aurelia app renders
-it. The brief you see is a proper subset of what the engine holds internally (some findings
-are held back), demonstrating *client-safe ⊆ internal* on screen. Intake (contributing
-material through the UI) and human review are later slices.
+The first end-to-end read path is live: a seeded fixture engagement → `GET …/brief` runs the staged lens pipeline and returns the **client-safe brief only** → the Aurelia app renders it. That brief is a proper subset of what the engine holds internally (some findings are held back), demonstrating *client-safe ⊆ internal* on screen.
+
+**The web app runs on a simulated model with sample data.** Real-model runs currently go through the evaluation harness only. Three of the seven lenses (Listening, Human Meaning, Culture Pattern) have been calibrated against a real model.
+
+A basic **Intake** screen can submit already-de-identified material and run the de-identification gate, but that material does not yet feed the brief on screen.
+
+**Designed, not yet implemented:** the detector that finds identifying details people missed (the current one is a placeholder that clears everything by default), and human review of flagged material and findings.
