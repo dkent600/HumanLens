@@ -30,13 +30,14 @@ inside it.
 ## How far this is built
 
 **All six waves are structurally complete** — every one of the seven lenses is implemented,
-registered, and running in the staged pipeline, each parsing tolerantly, anchoring its
-findings to in-scope cleared units, and building through the domain factories. The
+registered, and running in the staged pipeline, each anchoring its findings to in-scope
+cleared units and building through the domain factories. Only the three calibrated lenses
+(below) parse tolerantly; the other four would throw on malformed model output. The
 structural invariants (anchoring, held-by-default disposition, guardrail supersede-by-id,
 engagement/actor scoping, client-safe ⊆ internal) hold across the whole pipeline.
 
-**Prompt work is complete only through the Aggregate wave.** Three lenses are *real on the
-production path* — they carry a versioned `SYSTEM` prompt, tuned against the model:
+**Prompt work is complete only through the Aggregate wave.** Three lenses carry a
+versioned `SYSTEM` prompt calibrated against a real model, through the evaluation harness:
 
 | Wave | Lens | State |
 | --- | --- | --- |
@@ -199,5 +200,5 @@ npm run cross-voice            # cited-or-residual citation audit
 ## Deferred — stub behind the seam, do not invent
 
 A concrete **database** (use the in-memory repository), the **de-identification detector**
-(parked pending the client conversation), the **export seam** (brief model → `.docx`), and
+(parked; not yet decided), the **export seam** (brief model → `.docx`), and
 the **platform layer** (real login, roles, per-engagement access).

@@ -1,8 +1,8 @@
 # `@humanlens/frontend`
 
 The browser app for **Human Lens — Module 1 (the Listening Brief)**: an Aurelia 2 web UI
-where an Inclusity actor contributes already-de-identified material and reads back the
-assembled brief. No local install — it talks to the Fastify front door over HTTP.
+where a consultancy staff member (the actor) contributes already-de-identified material and
+reads back the assembled brief. No local install — it talks to the Fastify front door over HTTP.
 
 > ⚠️ **This app is a very incomplete draft.** What exists is a thin proving slice — enough
 > to demonstrate the architecture end to end (the layering, the seam boundaries, and

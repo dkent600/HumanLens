@@ -160,4 +160,4 @@ The first end-to-end read path is live: a seeded fixture engagement → `GET …
 
 A basic **Intake** screen can submit already-de-identified material and run the de-identification gate, but that material does not yet feed the brief on screen.
 
-**Designed, not yet implemented:** the detector that finds identifying details people missed (the current one is a placeholder that clears everything by default), and human review of flagged material and findings.
+**Not yet implemented:** the detector that finds identifying details people missed (the current one is a placeholder that clears everything by default), and human review of flagged material and findings.

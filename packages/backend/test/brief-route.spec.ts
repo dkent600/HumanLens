@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { asValue } from 'awilix';
-import { buildContainer } from '../src/composition-root.js';
+import type { ClientSafeBrief } from '@humanlens/shared';
+import { ASSUMED_ACTOR, buildContainer } from '../src/composition-root.js';
 import { buildServer } from '../src/server.js';
 import { deny } from '../src/seams/authorization.js';
 import {
@@ -25,6 +26,27 @@ describe('GET /engagements/:engagementId/brief', () => {
     const body = res.json() as { engagementId: string; findings: { findingId: string }[] };
     expect(body.engagementId).toBe(FIXTURE_ENGAGEMENT_ID);
     expect(body.findings.map((f) => f.findingId)).toEqual(['listening:0-0', 'tension:0']);
+    await app.close();
+  }, 30000);
+
+  // Fastify drops any field the response schema does not list, without an error. So the
+  // HTTP body must equal the engine's client-safe brief, not merely name the same findings.
+  it('200 carries every client-safe field over HTTP, including noticing', async () => {
+    const container = buildContainer({ llmProvider: fixtureLlmProvider() });
+    await seedFixtureEngagement(container.cradle.unitRepository);
+    const app = await buildServer(container);
+
+    const res = await app.inject({ method: 'GET', url: `/engagements/${FIXTURE_ENGAGEMENT_ID}/brief` });
+
+    expect(res.statusCode).toBe(200);
+    const body = res.json<ClientSafeBrief>();
+    const noticingOf = (id: string) => body.findings.find((f) => f.findingId === id)?.noticing;
+    // Interpretive finding: its text is the noticing. Surfacing finding: present, and null.
+    expect(noticingOf('tension:0')).toEqual(expect.stringMatching(/\S/));
+    expect(noticingOf('listening:0-0')).toBeNull();
+
+    const engine = await container.cradle.briefService.viewClientSafeBrief(ASSUMED_ACTOR, FIXTURE_ENGAGEMENT_ID);
+    expect(engine).toEqual({ ok: true, brief: body });
     await app.close();
   }, 30000);
 

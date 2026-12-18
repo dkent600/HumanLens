@@ -35,12 +35,14 @@ export function registerBriefRoutes(
                 type: 'array',
                 items: {
                   type: 'object',
-                  required: ['findingId', 'lens', 'verbatim', 'evidenceLinks', 'support', 'findingKind'],
+                  required: ['findingId', 'lens', 'verbatim', 'noticing', 'evidenceLinks', 'support', 'findingKind'],
                   properties: {
                     findingId: { type: 'string' },
                     lens: { type: 'string' },
-                    // The speaker's words; null for an absence finding (no source to quote).
+                    // The speaker's words; null for an interpretive or absence finding.
                     verbatim: { type: 'string', nullable: true },
+                    // The lens's interpretation; null for a surfacing or absence finding.
+                    noticing: { type: 'string', nullable: true },
                     // Literal English translation + source language — present only for a non-English finding.
                     translation: { type: 'string' },
                     sourceLanguage: { type: 'string' },
