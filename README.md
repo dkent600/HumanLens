@@ -2,7 +2,7 @@
 
 Full-stack web app built around a multi-stage LLM pipeline for open-ended qualitative analysis: explicit contracts between stages, prompts calibrated against a real model, and a client-safe boundary that keeps internal findings out of the browser. A self-directed project modeled on the published practice of an existing DEI consultancy.
 
-**"Human Lens" is an internal working name.** It has not been cleared for use and may not ultimately be available — treat it as a placeholder, not a settled product name. It is fine in code, in the npm scope (`@humanlens/*`), and in internal docs; it should not go in front of a client or anywhere public as though it were decided. A rename would touch the package scope and the repo name, so keep it out of anything that would make changing it expensive.
+**"Human Lens" is a working name** and may change.
 
 **The authoritative spec lives in [`docs/`](docs/).** `docs/build_approach.md` is the architecture (it wins on any conflict); `docs/build_implementation.md` is the stack and code structure. This README is operational only — how to run and work in the repo — and deliberately does not restate the architecture. Agents should also read [`CLAUDE.md`](CLAUDE.md) first.
 

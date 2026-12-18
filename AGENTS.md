@@ -1,4 +1,4 @@
-# AGENTS.md — Human Lens (SMI, Module 1)
+# AGENTS.md — Human Lens (Module 1)
 
 Guidance for AI coding agents working in this repository. **Read this first, then read the design docs in `docs/` before writing _or reading_ any code — and before any other substantive work in this project.** Reading them once at the start of your project work in a session is enough; you need not re-read them per file. Do not re-derive the architecture — it is already specified.
 
@@ -43,4 +43,4 @@ Human Lens is an AI-assisted qualitative-synthesis tool: a self-directed project
 ## Working discipline
 - Tests with **Vitest**. Structural-invariant checks (evidence anchoring, projection integrity client-safe ⊆ internal, gate enforcement, engagement/actor scoping) are regression guards — keep them green.
 - **Skills exist exactly once.** A skill for every agent goes in `.agents/skills/<name>/SKILL.md`, at the repo root or under `packages/frontend/`, `packages/backend/` or `packages/shared/`. Claude Code reads those folders in place through the repo-local plugins in `.claude-plugin/marketplace.json`. A Claude-only skill goes in `.claude/skills/` instead. Never copy, mirror or link a skill into a second location. A new `.agents/skills/` folder also needs a plugin entry and an `enabledPlugins` line. See the README's *Agent skills* section for how loading works and how to add one.
-- **The `docs/` files are read-only spec from your side.** They have a single writer (the SMI build/design chat), to keep one coherent source of truth. When a design decision changes — or you discover something that should update the spec — **do not edit `docs/` directly**; draft a short note (decision + rationale) and hand it back to be recorded there. The docs in `docs/` remain the source of truth, not chat history.
+- **The `docs/` files are read-only spec from your side.** They have a single writer (the build/design chat), to keep one coherent source of truth. When a design decision changes — or you discover something that should update the spec — **do not edit `docs/` directly**; draft a short note (decision + rationale) and hand it back to be recorded there. The docs in `docs/` remain the source of truth, not chat history.
