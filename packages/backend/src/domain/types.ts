@@ -5,7 +5,7 @@ export type EngagementId = string;
 export type ActorId = string;
 export type UnitId = string;
 
-/** The Inclusity staff member operating the tool. Known by design; in V1 assumed. */
+/** The consultancy staff member operating the tool. Known by design; in V1 assumed. */
 export interface Actor {
   readonly id: ActorId;
   readonly displayName?: string;

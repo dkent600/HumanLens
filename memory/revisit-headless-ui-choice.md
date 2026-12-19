@@ -21,7 +21,7 @@ Tailwind, no primitive kit" and let the spec drop the choice.
 
 **How to apply:** don't resolve this by installing something mid-task — it's a spec
 decision, and `docs/` has a single writer. Surface it when frontend component work comes
-up; whatever is decided goes back to the SMI build chat as a short decision note, not a
+up; whatever is decided goes back to the build chat as a short decision note, not a
 direct `docs/` edit. The frontend README currently states the gap as fact.
 
 Related: [[commit-everything-including-docs]]

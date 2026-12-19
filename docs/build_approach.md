@@ -1,8 +1,10 @@
 > Edited only in the chat where this file is the working copy. All other chats: read-only reference.
 
-# Build Approach (SMI Internal)
+# Build Approach
 
-*The following sections describe how SMI will build Human Lens — the development sequence, prompt design, and technical roadmap. They are oriented to the SMI team rather than to the client.*
+This is a self-directed project modeled on the published practice of Inclusity, an existing DEI consultancy. Inclusity did not commission it and does not use it.
+
+*The following sections describe how Human Lens is built — the development sequence, prompt design, and technical roadmap.*
 
 ---
 
@@ -11,7 +13,7 @@
 This document uses a handful of terms precisely and repeatedly. They are easy to
 conflate, so they are defined here once, up front.
 
-**Client** — the organization Inclusity is serving in an engagement. A client is
+**Client** — the organization the consultancy is serving in an engagement. A client is
 never a user of the system.
 
 **Lens** — *an analytical pass where the AI is used.* A lens is a distinct prompt
@@ -43,16 +45,16 @@ themselves stages.
 
 **Gate** — a stage that material must clear before it may continue. Module 1 has
 one: the **de-identification gate**. De-identification proper is done by a person at
-Inclusity *before* material is brought in, so what the engine receives is already
+the consultancy *before* material is brought in, so what the engine receives is already
 de-identified; the gate is a verifying backstop — it scans for any identifying
 language a human missed and holds it for review, and nothing reaches the lenses
 until it is cleared.
 
-**Brief** — a module's deliverable to Inclusity, produced from one set of findings
+**Brief** — a module's deliverable to the consultancy, produced from one set of findings
 in two **types**:
 
 - **internal brief** — the module's complete set of candid findings. For the
-  Inclusity people who can hold that candor — the facilitator and Dr. Campbell.
+  consultancy staff who can hold that candor — the facilitator and the research reviewer.
 - **client-safe brief** — the subset of the module's findings that may be shown to
   the client. A finding reaches it only by being affirmatively cleared and not held
   back by sensitivity; it is a pure **projection** of the internal (**client-safe ⊆
@@ -117,12 +119,11 @@ In short: **a Module contains Lenses; Version is an independent maturity axis; a
 every Version here sits inside Module 1.**
 
 **Parts** — the document has three parts, each written in its own **register** —
-the mode and purpose a stretch of writing takes on (here: the persuasive case, the
+the mode and purpose a stretch of writing takes on (here: the module plan, the
 engineering spec, the build plan):
 
-- **Part 1 · The Case** — why this plan and this first module fit SMI, the
-  eight-module suite and its build order, the lens method in general, and the
-  Inclusity stakeholders. The suite-level view, where Module means *1 of 8*.
+- **Part 1 · The Module Plan** — the eight-module suite and its build order, and the
+  lens method in general. The suite-level view, where Module means *1 of 8*.
 - **Part 2 · The Build — Module 1** — Module 1's seven lenses and the system
   architecture that runs them. Everything here is Module 1; the scope is stated
   once and inherited.
@@ -131,94 +132,7 @@ engineering spec, the build plan):
 
 ---
 
-## Part 1 · The Case
-
-### Why This Plan Fits SMI
-
-*(Internal SMI rationale — why this plan, and this first module, fit SMI and the partnership.)*
-
-#### Strategic fit for SMI and the partnership
-
-For **SMI**, it becomes the first artifact of the business under consideration: human-centered AI systems for organizations doing transformational work.
-
-For **Sasha**, it uses her strengths: emotional intelligence, voice, facilitation, story, meaning, integration.
-
-For **Doug**, it uses his: systems, software, AI implementation, workflow architecture, and operational grounding.
-
-That is exactly the "vision + systems" partnership pattern this collaboration is built on.
-
-#### Why Listening Brief is the right first build for SMI
-
-**1. It is technically learnable from "near zero"**
-
-You do not need advanced machine learning to start.
-
-Version 0 can be done with:
-- carefully designed prompts
-- sample/de-identified text
-- output templates
-- human evaluation
-- iteration
-
-Then later you add:
-- structured outputs
-- document upload
-- quote extraction
-- anonymization checks
-- evaluation rubrics
-- saved results
-- limited retrieval/context
-
-So it is a perfect learning ramp. It begins simple, but it can grow into serious AI development.
-
-**2. It produces impressive demos quickly**
-
-A good demo could be very concrete:
-
-*Input: 60 anonymous employee comments.*
-
-*Output:*
-- 7 recurring themes
-- 3 hidden tensions
-- 5 representative quotes
-- areas of disagreement
-- facilitator questions
-- leadership implications
-- client-safe summary
-- internal-only notes
-- sensitive items requiring human review
-
-That is the kind of output people can immediately understand. It is much easier to communicate than saying, "We build human-centered AI systems."
-
-**3. It fits SMI's future positioning**
-
-SMI is not trying to become a generic AI shop. The opportunity is more like: human-centered AI systems for organizations doing transformation, culture, brand, retreats, facilitation, and meaning-making work.
-
-Qualitative synthesis is central to that entire category. It applies beyond Inclusity too:
-- retreat feedback analysis
-- participant applications
-- client discovery
-- testimonials
-- brand interviews
-- workshop notes
-- founder voice extraction
-- organizational listening
-
-So the skill transfers directly back into Sasha's business.
-
-**4. The human sensibility is essential, not decorative**
-
-The technical side can make the AI produce structured output. But human judgment is what determines whether the output is emotionally accurate, too generic, too corporate, too confident, missing nuance, ethically awkward, useful to a facilitator, or respectful of human complexity.
-
-That makes this a genuine partnership task — the human/facilitation intelligence becomes part of the system design, not something added at the end.
-
-**The deeper reason**
-
-Listening Brief is the best first module because it teaches SMI the core capability it probably needs most: turning messy human reality into structured, useful, humane intelligence.
-
-That is valuable for Inclusity. It is valuable for Sasha's retreat/facilitation business. It is valuable for future brand-systems work. And it is a realistic place to begin building.
-
----
+## Part 1 · The Module Plan
 
 ### Module Development Plan
 
@@ -232,11 +146,11 @@ The module order of priority makes sense as follows:
 
 **Post-Workshop Integration Generator** comes third because it helps ensure the work continues after the session.
 
-**Policy & Practice Review Assistant** comes fourth because it completes the core diagnostic picture: paired with the Listening Brief, it lets Inclusity show the gap between what an organization has formally committed to and what its people actually experience. It is technically self-contained — it needs policy documents and a review rubric, not the artifacts of other modules — but it sits after the first three because it depends on working out the inclusion-review rubric and, critically, the legal/compliance boundary with Inclusity first.
+**Policy & Practice Review Assistant** comes fourth because it completes the core diagnostic picture: paired with the Listening Brief, it lets a consultancy show the gap between what an organization has formally committed to and what its people actually experience. It is technically self-contained — it needs policy documents and a review rubric, not the artifacts of other modules — but it sits after the first three because it depends on working out the inclusion-review rubric and, critically, the legal/compliance boundary first.
 
 **Inclusity Knowledge Assistant** comes fifth because it can eventually strengthen every other module, but it requires curated internal material and more technical infrastructure.
 
-**Client Discovery / Proposal Assistant** is valuable, but it is earlier in the sales workflow rather than the deepest culture-workflow center.
+**Client Discovery / Proposal Assistant** is valuable, but it is earlier in a consultancy's workflow rather than the deepest culture-workflow center.
 
 **Inclusion Scenario / Roleplay Generator** is useful but should probably wait until the system has a stronger sense of Inclusity's voice and methodology.
 
@@ -267,233 +181,6 @@ So the build path remains:
 
 **Spans all domains**
 - Inclusity Knowledge Assistant — a knowledge capability that supports every domain rather than living in one
-
----
-
-#### What SMI would be learning
-
-These prototypes would teach you the most commercially relevant AI skills without requiring you to become a machine-learning researcher.
-
-You would learn:
-
-- prompt design
-- structured outputs
-- document ingestion
-- summarization
-- qualitative coding
-- embeddings / retrieval
-- source-grounded answers
-- model evaluation
-- human-in-the-loop review
-- privacy-conscious workflow design
-- facilitator-facing UX
-- repeatable AI task architecture
-
-This matches the earlier recommendation that your strongest path is not "AI developer" in the abstract, but **systems architect and AI implementation partner for human-centered businesses**.
-
----
-
-#### Why Each Module Matters for SMI
-
-Beyond what each module does for Inclusity, each one builds a specific capability for SMI. Taken together, these are the skills that turn this engagement into the foundation of SMI's practice. (This is internal SMI rationale, not part of the client-facing case.)
-
-**Module 1. Listening Brief**
-
-This is the best first AI development module because it teaches the core skills SMI needs:
-
-- prompt design
-- structured outputs
-- qualitative synthesis
-- evidence vs. interpretation
-- human-in-the-loop review
-- safety boundaries
-- evaluation of AI usefulness
-- client-safe vs. internal-facing outputs
-
-It is also highly reusable beyond Inclusity. The same pattern could later support retreat feedback, participant applications, client interviews, brand voice extraction, founder story work, and human-centered consulting.
-
-**Module 2. Facilitator Reflection Brief**
-
-This module moves SMI from "AI summarizes material" into "AI supports human practice." That is a more valuable and differentiated development direction.
-
-It teaches:
-
-- context-aware prompt flows
-- synthesis-to-preparation workflows
-- persona-sensitive output
-- tone and risk calibration
-- design of AI outputs for expert users
-
-It also strengthens the philosophical positioning of Human Lens: the AI supports reflection, not replacement.
-
-**Module 3. Post-Workshop Integration Generator**
-
-This module is valuable because it turns human insight into structured follow-through. That is directly relevant to SMI's broader future: retreats, transformational businesses, founder systems, brand systems, and human-centered AI workflows.
-
-Technically, it teaches output generation based on prior artifacts: the Listening Brief, facilitator notes, session outcomes, and client goals.
-
-**Module 4. Policy & Practice Review Assistant**
-
-This module teaches a genuinely different technical skill from the rest of the suite: structured analysis of formal documents against defined criteria, rather than synthesis of open-ended human input.
-
-It teaches:
-
-- document analysis against a rubric or criteria set
-- consistent application of an evaluative lens across long documents
-- structured flagging with evidence and confidence levels
-- careful boundary design around high-sensitivity output
-- separating observation from judgment in a legally delicate domain
-
-It is also highly transferable: many organizations need their formal documents reviewed against a values or compliance lens, making this a reusable capability beyond Inclusity.
-
-**Module 5. Inclusity Knowledge Assistant**
-
-This is a major technical learning module for SMI.
-
-It teaches:
-
-- retrieval-augmented generation
-- embeddings
-- document ingestion
-- semantic search
-- source-grounded answers
-- knowledge architecture
-- permissions and confidentiality thinking
-- internal AI assistant design
-
-It is also highly marketable beyond Inclusity because many human-centered businesses have scattered knowledge and need a humane knowledge assistant.
-
-**Module 6. Client Discovery / Proposal Assistant**
-
-This is commercially valuable because proposal and discovery workflows are useful across many consulting, facilitation, coaching, retreat, and service businesses.
-
-For SMI, it teaches:
-
-- sales-call synthesis
-- proposal structuring
-- client-context extraction
-- risk detection
-- follow-up drafting
-- human review around positioning and scope
-
-It also connects AI development to revenue-generating workflows.
-
-**Module 7. Inclusion Scenario / Roleplay Generator**
-
-This module helps SMI learn controlled generation: generating useful creative material within strict boundaries.
-
-It also bridges Sasha's strengths with AI development:
-
-- storytelling
-- emotional realism
-- group dynamics
-- facilitation
-- tension without caricature
-- scenarios that feel human rather than scripted
-
-**Module 8. Impact Report Generator**
-
-This is a powerful future module because it connects AI to business value, client retention, and strategic reporting.
-
-It teaches:
-
-- longitudinal synthesis
-- comparison across artifacts
-- narrative reporting
-- evidence-based recommendations
-- client-safe language
-- outcome framing
-
-This could become highly valuable in many human-centered consulting contexts.
-
----
-
-#### Sasha: Providing the Human Sensibility
-
-Sasha's contribution should not be "learn to code." It should be the human intelligence that makes the AI work valuable.
-
-She could contribute:
-
-**1. Pattern language**
-
-She helps define the categories the AI should notice:
-
-- belonging
-- trust
-- grief
-- resistance
-- defensiveness
-- identity threat
-- leadership avoidance
-- emotional charge
-- repair
-- embodiment
-- integration
-- power dynamics
-- voice/silence
-- safety vs. growth
-
-The AI needs a human taxonomy.
-
-**2. Quality judgment**
-
-She reviews outputs and says:
-
-- this feels true
-- this is too generic
-- this is too corporate
-- this overreaches
-- this misses the emotional center
-- this language is unsafe
-- this would land badly
-- this is useful for a facilitator
-
-That review becomes training data in the practical sense: not model training, but prompt/evaluation improvement.
-
-**3. Facilitation ethics**
-
-She helps define boundaries:
-
-- AI does not diagnose people
-- AI does not label individuals as racist/unsafe/etc.
-- AI does not replace facilitator judgment
-- AI preserves ambiguity where needed
-- AI separates evidence from interpretation
-- AI flags sensitive material for human review
-
-**4. Voice and coherence**
-
-Inclusity will not want generic AI output. But "Inclusity's voice" should not be left as a vibe to be guessed at — it has a definable reference point. It is the empathetic, inclusion-first sensibility Maria Arcocha White founded the company on, captured in her organizing principle: "lead with inclusion, diversity will follow." Sasha's role is to calibrate Human Lens's tone against that reference point — clear, humane, grounded, respectful, non-performative — and to notice when output drifts toward the generic, the corporate, or the performative. Concretely, this means working from real examples of Inclusity's published voice (their materials, their blog, Maria's framing) rather than from an abstract notion of "warmth."
-
-**5. Discovery interviews**
-
-She can talk with Inclusity's people to learn where the real friction is: where time is lost, where quality is hard to maintain, where facilitators need support, where clients fail to integrate.
-
----
-
-#### Key Relationships and Stakeholders
-
-Human Lens depends on the right people inside Inclusity — first the senior leaders who must believe in it, then the functional leads who shape how it gets built. These relationships should be cultivated before product design and development are begun.
-
-**Senior relationship-holders: the door in**
-
-Human Lens does not happen unless **Maria Arcocha White** — Inclusity's founder and CEO — believes in it. Maria founded Inclusity in 2013 after a 35-year career in the field, drawn to the work partly by her formative experiences as a Cuban immigrant. Her philosophy — "lead with inclusion, diversity will follow" — is the organizing idea of the entire company. She is the ultimate decision-maker, and the proposal must ultimately persuade her, on her terms: empathetic, inclusion-first, human before technical.
-
-Alongside Maria, **Kipp Leyser**, VP of Coaching and a Senior Facilitator, is a senior relationship-holder. Clients describe Maria and Kipp together as trusted advisors. Kipp brings 25+ years of executive coaching and deep experience with one-on-one interviewing, leadership development, and personality-based work. His endorsement carries weight internally, and his perspective on how Human Lens fits the coaching and facilitation craft will matter.
-
-These two are the door in.
-
-**Functional leads: who shapes the build**
-
-The first functional conversation is with **Dr. Mitchell Campbell**, Inclusity's Director of Research and Evaluation. He is the internal stakeholder whose work Human Lens most directly supports, and his input on evaluation criteria, acceptable evidence standards, and output format will be essential for building something Inclusity will actually trust and use. This is not a late-stage review step — it is a first-step dependency.
-
-A second functional relationship to cultivate — at a later stage, when the work reaches Module 8 (Impact Report Generator) — is **Dr. William White, CFO**. Dr. White holds a PhD in Economics and is directly responsible for Inclusity's measurement tools and survey analysis. Where Mitchell Campbell sets the qualitative standards, William White sets the quantitative ones. His involvement becomes essential as soon as Human Lens begins producing anything that touches outcome measurement, pre/post analysis, or impact reporting.
-
-These functional conversations happen *within* the relationship that Maria and Kipp anchor — they are not the entry point to it. The sequence matters: secure Maria's belief in the vision first, then engage the functional leads on the build.
-
-**Also key, in their specific areas**
-
-Two further stakeholders are introduced elsewhere in this document, each tied to the specific part of Human Lens where they matter most: **Terrance Collins** (Director of Training) and **Haley Miller** (Director of Operations).
 
 ---
 
@@ -575,11 +262,11 @@ Everything Listening does is an application of that rule:
 
 - **Surface each voice faithfully**, anchored to its unit, **in the speaker's own words** — a finding carries the verbatim source (original language, punctuation, run-ons, casing, first-person, untouched), not a paraphrase or a de-personalized re-rendering. **Translate, never silently:** a non-English unit is carried verbatim *and* given a literal first-person English translation, with the source language named — the language boundary is made visible **structurally** (separate `verbatim` / `translation` / `source_language` fields), not by an inline prose flag. (See "The Finding" for the field shape; the model's one sanctioned transformation is literal translation, only when the language requires it.)
 - **Preserve the structure the voice gave.** A cause, contrast, condition, or contingency the speaker drew ("the workload's been brutal, *so* I've stopped speaking up") is part of what they said, and the finding keeps it. The splitting rule is structural, not grammatical: *do not split what the speaker bound together; do not bind what the speaker didn't.* One thing with internal structure → one structured finding; two genuinely unrelated things in one comment → two findings. Sentence count is not the test.
-- **Preserve only the context the voice gave.** A speaker's own context ("after the layoffs, I stopped trusting leadership") is carried; context the *model* would supply — the surrounding story, the likely cause, what this "really means" — is not, however convincing the guess. Inferred context is the most dangerous failure here, because a fluent guess is indistinguishable on the page from evidence; legitimate context enters the system *declared by humans* (the speaker's own, here; or Inclusity's, at the Inclusity Objective lens), never silently inferred at the surface.
+- **Preserve only the context the voice gave.** A speaker's own context ("after the layoffs, I stopped trusting leadership") is carried; context the *model* would supply — the surrounding story, the likely cause, what this "really means" — is not, however convincing the guess. Inferred context is the most dangerous failure here, because a fluent guess is indistinguishable on the page from evidence; legitimate context enters the system *declared by humans* (the speaker's own, here; or the consultancy's, at the Inclusity Objective lens), never silently inferred at the surface.
 - **Surface every voice, including the quiet or buried ones** — position must not suppress a voice. This is Listening's **completeness invariant**: every *authored* voice yields at least one finding, so a zero-finding authored voice is a provable error, not a judgment. Only genuinely non-authored emptiness yields none.
 - **Do not** group or count recurrence across voices (that is Culture Pattern), notice contradiction (Tension), judge significance or sensitivity (Discernment), or embellish a unit into subtext it doesn't carry. Listening does not manufacture signal — but it also does not *withhold* it: the bar for surfacing is **"is there an utterance?", not "is the utterance substantial or interpretable?"**
 
-**The surfacing bar.** Listening surfaces a voice if the speaker *said something* — however brief, hedged, or context-dependent its meaning. A unit yields *no* finding only when it is **genuinely contentless** — non-authored structural emptiness: empty, whitespace, or form scaffolding the person didn't write. The bar is simply **"did the person author an utterance?"** — any authored token surfaces, verbatim intact, as the fact that it was said, *however* brief or context-dependent: "No comment," "n/a," "IDK," a bare ".". Listening does **not** classify token *type* — declination vs. uncertainty vs. thin-but-real is entirely downstream (Meaning + the rubric); its bar stays binary (authored → surface; non-authored → drop). (This rests on the Inclusity data contract: every unit is a real human voice meant to be interpreted, so whether a token was auto-filled never arises at Listening — a non-authored value would be an ingestion-boundary concern, not a surfacing one.) Thin-but-real ("things are fine, I guess") is surfaced thinly; an utterance whose *meaning* depends on context the unit doesn't carry ("No comment" — a deliberate choice to decline or to have no view, whose import we can't know without the surrounding conversation) is surfaced *as the fact that it was said*, never with a guess at what it meant. The distinction is between *no content* (drop) and *thin or opaque content* (surface). Deciding that a real-but-thin utterance "isn't worth surfacing" would be a significance judgment — Discernment's job, not Listening's. So the prompt's "too little material → no findings" means *no material*, not *thin material*.
+**The surfacing bar.** Listening surfaces a voice if the speaker *said something* — however brief, hedged, or context-dependent its meaning. A unit yields *no* finding only when it is **genuinely contentless** — non-authored structural emptiness: empty, whitespace, or form scaffolding the person didn't write. The bar is simply **"did the person author an utterance?"** — any authored token surfaces, verbatim intact, as the fact that it was said, *however* brief or context-dependent: "No comment," "n/a," "IDK," a bare ".". Listening does **not** classify token *type* — declination vs. uncertainty vs. thin-but-real is entirely downstream (Meaning + the rubric); its bar stays binary (authored → surface; non-authored → drop). (This rests on the consultancy's data contract: every unit is a real human voice meant to be interpreted, so whether a token was auto-filled never arises at Listening — a non-authored value would be an ingestion-boundary concern, not a surfacing one.) Thin-but-real ("things are fine, I guess") is surfaced thinly; an utterance whose *meaning* depends on context the unit doesn't carry ("No comment" — a deliberate choice to decline or to have no view, whose import we can't know without the surrounding conversation) is surfaced *as the fact that it was said*, never with a guess at what it meant. The distinction is between *no content* (drop) and *thin or opaque content* (surface). Deciding that a real-but-thin utterance "isn't worth surfacing" would be a significance judgment — Discernment's job, not Listening's. So the prompt's "too little material → no findings" means *no material*, not *thin material*.
 
 **Surface form is part of the voice.** Listening carries the voice's surface form — punctuation, run-ons, fragments, casing — *as given*. It does not normalize, repair, or tidy. Cleanup is both lossy (the messiness can itself be signal — fragmentation, a run-on, all-caps can carry urgency or emotional state) and a form of adding-what-wasn't-said (repairing "the training got rushed half of us are still just guessing" into "…rushed **and** half of us…" inserts a connective the speaker didn't type). The same boundary as everything else, one level down: do not add structure — even punctuation-level structure — that the voice didn't supply.
 
@@ -649,9 +336,9 @@ This may be one of the most valuable sections.
 
 #### 5. The Inclusity Objective Lens
 
-**Prompt intention:** Why does this matter for Inclusity's work?
+**Prompt intention:** Why does this matter for the consultancy's work?
 
-This is where the system becomes Inclusity-specific. The prompt is calibrated to two complementary vocabularies that Inclusity uses to understand organizational culture and change: their climate survey domains, and the PROSCI change management framework.
+This is where the system becomes specific to the practice it is modeled on. The prompt is calibrated to two complementary vocabularies that Inclusity uses to understand organizational culture and change: their climate survey domains, and the PROSCI change management framework.
 
 Inclusity holds PROSCI certifications, and PROSCI's ADKAR model — which describes where individuals are in a change journey — is part of how Inclusity thinks about behavior change and culture work. Synthesis outputs should be interpreted through both lenses where relevant.
 
@@ -683,7 +370,7 @@ Inclusity holds PROSCI certifications, and PROSCI's ADKAR model — which descri
 - implications for culture change
 - implications for change readiness — where the group may be in the ADKAR journey
 
-Where the input material speaks to one or more of the calibration domains above, the output should name that connection explicitly — so that Inclusity's people can see immediately how raw organizational voice maps onto the culture dimensions and change readiness stages they are working to shift.
+Where the input material speaks to one or more of the calibration domains above, the output should name that connection explicitly — so that the consultancy's people can see immediately how raw organizational voice maps onto the culture dimensions and change readiness stages they are working to shift.
 
 ---
 
@@ -752,24 +439,24 @@ flowchart TD
     subgraph HR["🔒 Human review — AI surfaces, humans decide"]
         direction LR
         F["Facilitator<br/>weighs · corrects · adds"]
-        M["Mitchell<br/>internal vs evidence"]
-        MA["Maria<br/>client-safe voice"]
+        M["Research reviewer<br/>internal vs evidence"]
+        MA["Voice reviewer<br/>client-safe voice"]
     end
     HR --> CAP["🔒 Capture<br/>edits + rating signals<br/>useful / generic / overreaching /<br/>missing-nuance / unsafe"]
     CAP -. "human-mediated learning<br/>(prompt edits, not automatic)" .-> D
 
-    LEG["🔒 = identity + authorization seam call site<br/>brief view/export is the key one — Maria sees client-safe only"]
+    LEG["🔒 = identity + authorization seam call site<br/>brief view/export is the key one — voice reviewer sees client-safe only"]
 ```
 
 #### Engagement and actor scoping
 
 Every record the pipeline produces — every unit, every finding, every part of the brief, every edit and rating — carries the engagement it belongs to and the actor who created or reviewed it. This is true from the first version onward, even though the early versions have a single team and no sign-in.
 
-The reason to build this in from the start is that Module 1 already has multiple distinct roles touching one brief even in a single pilot: the facilitator drafts and reviews, Mitchell checks the internal brief against the evidence, and Maria reads the client-safe brief for voice. "Whose rating is this? Who edited this section? Who signed off on the voice?" only have answers if the system knows who did what.
+The reason to build this in from the start is that Module 1 already has multiple distinct roles touching one brief even in a single pilot: the facilitator drafts and reviews, the research reviewer checks the internal brief against the evidence, and the voice reviewer reads the client-safe brief for voice. "Whose rating is this? Who edited this section? Who signed off on the voice?" only have answers if the system knows who did what.
 
 The invariant to hold — and to test — is **isolation**: material from one engagement can never surface in another engagement's brief, and every review is attributed to the actor who made it. Testing should mock multiple engagements and multiple users and assert that isolation holds *without any authentication system existing yet*. Authentication, the grant-and-revoke-access interface, and shared workspaces are deliberately deferred to a later platform layer that wraps this engine. Building the engine engagement- and actor-aware now means that platform becomes a shell added on top of a correct data shape, rather than a later re-modeling of one that was not.
 
-A clarification on what the actor dimension scopes, since "engagement + actor scope" can be misread as per-actor read partitioning. **Isolation is at the engagement level; the actor dimension is provenance and action-authorization, not a read partition within an engagement.** An actor stamps the records it creates or reviews (provenance — "whose rating is this?") and must be authorized to *act* (contribute, promote, review, export). But *reads* are shared among the actors authorized on an engagement: the facilitator, Mitchell, and Maria all read the same engagement's brief — that is the shared-workspace review model, not a leak. So the repository correctly keys reads by engagement (gated by "is this actor authorized on this engagement?"), and there is deliberately no per-actor read isolation *within* an engagement in V1. (Whether some future engagement might restrict the internal brief to certain staff is a platform-layer question, deferred — see the authorization-model note in the build context, and the staff trust-zone item.)
+A clarification on what the actor dimension scopes, since "engagement + actor scope" can be misread as per-actor read partitioning. **Isolation is at the engagement level; the actor dimension is provenance and action-authorization, not a read partition within an engagement.** An actor stamps the records it creates or reviews (provenance — "whose rating is this?") and must be authorized to *act* (contribute, promote, review, export). But *reads* are shared among the actors authorized on an engagement: the facilitator, the research reviewer, and the voice reviewer all read the same engagement's brief — that is the shared-workspace review model, not a leak. So the repository correctly keys reads by engagement (gated by "is this actor authorized on this engagement?"), and there is deliberately no per-actor read isolation *within* an engagement in V1. (Whether some future engagement might restrict the internal brief to certain staff is a platform-layer question, deferred — see the authorization-model note in the build context, and the staff trust-zone item.)
 
 #### Identity and authorization seams
 
@@ -785,7 +472,7 @@ Identity is settled first because it produces the actor that authorization consu
 Two further commitments make the seams safe to build against before any policy exists:
 
 - **A deny is a first-class return value, not an exception.** The authorization seam returns a small decision object — an allow-or-deny outcome with a slot for the reason — rather than a bare boolean (which discards the *why* the moment real policy starts denying) or an exception (which would wrongly treat "not allowed," a normal expected outcome, as a breakage). Every call site branches on the decision and has a real deny path, even though this cycle always returns allow. The test for it is exactly that: mock the seam to *return deny* and assert the call site refuses to proceed. The deny branch is built and proven before any policy exists.
-- **The `action` input is a structured identifier, not a free string, but its set is not enumerated now.** The most consequential authorization in the whole system is brief-scoped read — Maria may see the client-safe brief, the facilitator and Mitchell the internal one — so `action` must be expressive enough to name "view internal brief" versus "view client-safe brief." We commit that it can carry that distinction; we do not pre-model the full action set, which would be the over-designing the interface guards against.
+- **The `action` input is a structured identifier, not a free string, but its set is not enumerated now.** The most consequential authorization in the whole system is brief-scoped read — the voice reviewer may see the client-safe brief, the facilitator and the research reviewer the internal one — so `action` must be expressive enough to name "view internal brief" versus "view client-safe brief." We commit that it can carry that distinction; we do not pre-model the full action set, which would be the over-designing the interface guards against.
 
 The seams are called at **actor-initiated boundaries** — where an actor performs an action on engagement-scoped data — not at every internal step. In Module 1 that is three places: at **Intake**, when an actor contributes material to an engagement; at **brief view and export**, the output screen's choice of which brief to read or export, where authorization carries its real future weight; and at **human review and capture**, where edits, ratings, and sign-off are read and written by actor. The machine steps in between — Normalize, the de-identification gate, lens processing, Assemble — run inside an already-authorized request: they stamp every record with engagement and actor (the scoping invariant, which is a separate mechanism from the seam calls) but do not re-call the seams. Identity resolves once per actor-initiated request and is threaded through.
 
@@ -914,7 +601,7 @@ A **finding** is the counterpart to a unit: if a unit is something a person said
 - `finding_kind` — an ordinary finding, or a sanctioned *absence* finding
 - `parent` — the finding it nests under, so themes can carry subthemes
 
-The most important rule on this interface is what makes the evidence-versus-interpretation distinction real rather than hoped-for. **Any finding from an interpretive wave must be anchored to the units that support it.** An inferred pattern or tension with no `evidence_links` is treated as a defect the pipeline catches and the Discernment Lens surfaces — not as something we trust the prompt to have done well. This is the difference between asking a prompt to separate evidence from interpretation and making the separation a property the output must satisfy. It also pulls a capability the roadmap had placed later into the core, where it belongs, because it is the heart of what Mitchell's evidence standards demand.
+The most important rule on this interface is what makes the evidence-versus-interpretation distinction real rather than hoped-for. **Any finding from an interpretive wave must be anchored to the units that support it.** An inferred pattern or tension with no `evidence_links` is treated as a defect the pipeline catches and the Discernment Lens surfaces — not as something we trust the prompt to have done well. This is the difference between asking a prompt to separate evidence from interpretation and making the separation a property the output must satisfy. It also pulls a capability the roadmap had placed later into the core, where it belongs, because it is the heart of what the research reviewer's evidence standards demand.
 
 Two clarifications keep the rule honest. First, some of the most valuable findings are **about silence** — "no one mentioned psychological safety," or "leaders spoke of trust while front-line voices did not." These have no supporting quote by their nature, so the `absence` finding kind is exempt from the anchoring rule: the architecture must be able to notice the dog that did not bark. Second, **strength is derived, not asserted.** Because a finding's support is the `support_set` behind its `evidence_links`, "how much evidence" is something the system can show and a reviewer can check — counted across distinct sources and segments, never as a bare confidence label and never inflated into a count of people.
 
@@ -924,25 +611,25 @@ The `sensitivity` flag is deliberately separate from de-identification. De-ident
 
 Assemble produces the deliverable: a brief in two types, an internal (facilitator-only) brief and a client-safe brief. The defining decision here is that these are **not two separate generations of text — they are two views of one set of findings.** The client-safe brief is a filtered projection of the internal one — a subset of the same findings, not a separate rewrite of them.
 
-The internal brief is the full candid set: every finding, including low-confidence inferences, unresolved tensions, findings about silence, and the Discernment Lens's cautions about what is uncertain or should not be overstated. It is written for the people who can hold that candor — the facilitator and Mitchell.
+The internal brief is the full candid set: every finding, including low-confidence inferences, unresolved tensions, findings about silence, and the Discernment Lens's cautions about what is uncertain or should not be overstated. It is written for the people who can hold that candor — the facilitator and the research reviewer.
 
 The client-safe brief is built from the same findings by **filtering only**. A finding appears in it only if it has been cleared to the client-safe brief (`cleared_to_client_safe`) and its `sensitivity` flag does not hold it back. The default disposition is to **hold**: `cleared_to_client_safe` stays false — internal-only — unless something affirmatively promotes it — the Discernment Lens, and human review, clearing it for the client-safe brief. The safe failure mode is therefore silence, not exposure: if discernment has not run, or is uncertain, the finding simply does not reach the client-safe brief. A finding's `evidence_links` (and its verbatim source) are preserved as it moves into the client-safe brief, so traceability survives into the version a client might see.
 
-**The projection is a pure filter — it only ever removes findings, never rewords them.** This keeps the integrity guarantee in its strongest form (see below) and keeps findings verbatim end-to-end. The *shaping* the client-safe brief needs — softening phrasing, applying Inclusity's voice — is deliberately **not** done here; it is a separate, dedicated stage (see "Client-facing shaping" below), so that the filter stays a provable subset operation and rephrasing never contaminates the findings or the ⊆ guarantee.
+**The projection is a pure filter — it only ever removes findings, never rewords them.** This keeps the integrity guarantee in its strongest form (see below) and keeps findings verbatim end-to-end. The *shaping* the client-safe brief needs — softening phrasing, applying the consultancy's voice — is deliberately **not** done here; it is a separate, dedicated stage (see "Client-facing shaping" below), so that the filter stays a provable subset operation and rephrasing never contaminates the findings or the ⊆ guarantee.
 
 **The pipeline's working text is always English.** A downstream lens reads `translation` when present, else `verbatim` (already English) — resolved at a *single point* (the prompt-projection helper), so no lens keys off the wrong field. `verbatim` always travels alongside, so the original words are never lost from the pipeline and are available in the human-facing briefs and for audit. The translation flag is **structural** — the presence of `translation`/`source_language` *is* the signal — not an inline prose note. *(A possible future structural guard — "`verbatim` must be a substring of a cited unit" — was considered and deliberately not added: translation, mixed-language, and legitimate span-trimming all break exact-substring matching.)*
 
-This projection relationship buys an integrity guarantee that matters for Mitchell's standards: because the client-safe brief is provably a subset of the candid internal analysis, nothing can appear in front of a client that is not grounded in what the facilitator saw. Findings the Discernment Lens held back for sensitivity are simply absent from the client-safe brief — never quietly reworded so they can slip through. The split is a property of how the brief is assembled, not a manual cleanup step performed afterward.
+This projection relationship buys an integrity guarantee that matters for the research reviewer's standards: because the client-safe brief is provably a subset of the candid internal analysis, nothing can appear in front of a client that is not grounded in what the facilitator saw. Findings the Discernment Lens held back for sensitivity are simply absent from the client-safe brief — never quietly reworded so they can slip through. The split is a property of how the brief is assembled, not a manual cleanup step performed afterward.
 
 ##### Client-facing shaping (a dedicated stage, deferred)
 
-Producing the client-facing rendering — softening phrasing and applying Inclusity's voice — is its own concern, given its own devoted stage rather than folded into the projection or any earlier lens. This separation is deliberate: the surfacing lenses keep findings *verbatim* (the speaker's own words; see "The Finding"), the filter that builds the client-safe brief only *removes* findings, and **the dedicated shaping stage is the single, late, explicit, auditable place where finding wording is transformed at all** — applied as a skin over already-verbatim, already-filtered findings, where it cannot contaminate the evidence or weaken the ⊆ guarantee. Each transformation thus has exactly one owner: lenses surface, Discernment judges clearance/sensitivity, the filter subsets, the shaping stage voices.
+Producing the client-facing rendering — softening phrasing and applying the consultancy's voice — is its own concern, given its own devoted stage rather than folded into the projection or any earlier lens. This separation is deliberate: the surfacing lenses keep findings *verbatim* (the speaker's own words; see "The Finding"), the filter that builds the client-safe brief only *removes* findings, and **the dedicated shaping stage is the single, late, explicit, auditable place where finding wording is transformed at all** — applied as a skin over already-verbatim, already-filtered findings, where it cannot contaminate the evidence or weaken the ⊆ guarantee. Each transformation thus has exactly one owner: lenses surface, Discernment judges clearance/sensitivity, the filter subsets, the shaping stage voices.
 
-How that voice calibration is expressed and adjusted is left open (it is Inclusity-dependent and tied to the unresolved voice-calibration promise to Maria), so the **stage itself is deferred** for V1 — but the architecture names it as its own thing now rather than leaving rephrasing tangled inside Assemble. Assemble remains a mechanical join; it makes no judgments and does no rewording.
+How that voice calibration is expressed and adjusted is left open (it is consultancy-dependent), so the **stage itself is deferred** for V1 — but the architecture names it as its own thing now rather than leaving rephrasing tangled inside Assemble. Assemble remains a mechanical join; it makes no judgments and does no rewording.
 
 #### Human review and capture
 
-The brief that Assemble produces is a draft. Review is not a final formality bolted onto the system — it is the stage where the system's entire posture, "AI surfaces, humans decide," becomes literal. Three actors meet one artifact, each with a distinct role: the facilitator weighs, corrects, and adds; Mitchell checks the internal brief against the evidence; Maria reads the client-safe brief for voice. Because every record is actor-scoped, each of these acts is attributed to the person who made it.
+The brief that Assemble produces is a draft. Review is not a final formality bolted onto the system — it is the stage where the system's entire posture, "AI surfaces, humans decide," becomes literal. Three actors meet one artifact, each with a distinct role: the facilitator weighs, corrects, and adds; the research reviewer checks the internal brief against the evidence; the voice reviewer reads the client-safe brief for voice. Because every record is actor-scoped, each of these acts is attributed to the person who made it.
 
 Review is where the reviewer's judgment re-enters the material. Sections are editable, and reviewers mark findings with a small set of signals — useful, generic, overreaching, missing nuance, unsafe — which name the ways a finding can fall short of what the work needs.
 
@@ -952,7 +639,7 @@ What Capture does *not* yet do is feed that learning back into the system automa
 
 #### Evaluation
 
-The eight success criteria below are the bar Module 1 must clear, but they are not all the same kind of bar. Some describe **structural** properties a machine can check, pass or fail, with no judgment involved. Others describe **qualitative** properties that need Mitchell's or the facilitator's judgment and cannot be reduced to a check. Keeping these two apart is what makes evaluation both rigorous and affordable: structural evaluation exists precisely so that the scarce, essential resource — human judgment, and Mitchell's in particular — is spent only on what actually requires it, never on confirming what a machine could have confirmed.
+The eight success criteria below are the bar Module 1 must clear, but they are not all the same kind of bar. Some describe **structural** properties a machine can check, pass or fail, with no judgment involved. Others describe **qualitative** properties that need the research reviewer's or the facilitator's judgment and cannot be reduced to a check. Keeping these two apart is what makes evaluation both rigorous and affordable: structural evaluation exists precisely so that the scarce, essential resource — human judgment, and the research reviewer's in particular — is spent only on what actually requires it, never on confirming what a machine could have confirmed.
 
 **Structural evaluation** checks invariants the architecture has already made checkable, and runs on every pipeline execution:
 
@@ -966,9 +653,9 @@ The value of these checks compounds over time. Once lenses are revised by hand u
 
 **Qualitative evaluation** is rooted in a rubric and expressed through the review signals already described. Whether the themes are the right ones, whether an interpretation is sound rather than merely anchored, whether nuance was preserved or flattened, whether the facilitator questions are worth bringing into a room, whether meaning survived translation — these are judgments, and the useful / generic / overreaching / missing-nuance / unsafe signals are how they are recorded. Evaluation and capture are therefore the same data seen twice: the signals a reviewer gives in the course of normal review are the evaluation, and aggregated per lens across many briefs they show whether a lens is working.
 
-One criterion needs a stricter regime than the rest. **Flagging sensitive or high-risk material cannot be judged only on fresh material,** because its dangerous failure is invisible: a missed flag does not produce a complaint, it produces sensitive material reaching a client. So this criterion is tested for *recall* against seeded cases with known sensitive content, and the lens is given a deliberately conservative bias — when in doubt, flag. The asymmetry is the point: a false positive costs a reviewer a few seconds, while a false negative is the failure the tool's trustworthiness rests on avoiding. The seeded cases — sensitive content, bilingual material with known meaning, material with known contradictions — are built with Mitchell and become permanent regression fixtures, because on real client data there is no way to measure what should have been caught.
+One criterion needs a stricter regime than the rest. **Flagging sensitive or high-risk material cannot be judged only on fresh material,** because its dangerous failure is invisible: a missed flag does not produce a complaint, it produces sensitive material reaching a client. So this criterion is tested for *recall* against seeded cases with known sensitive content, and the lens is given a deliberately conservative bias — when in doubt, flag. The asymmetry is the point: a false positive costs a reviewer a few seconds, while a false negative is the failure the tool's trustworthiness rests on avoiding. The seeded cases — sensitive content, bilingual material with known meaning, material with known contradictions — are built with the research reviewer and become permanent regression fixtures, because on real client data there is no way to measure what should have been caught.
 
-This is what the first version is really for. Version 0 has no pipeline to run structural checks against, so its evaluation is almost entirely qualitative evaluation, run by hand. Its true deliverable is therefore **the rubric itself, defined with Mitchell** — what sound interpretation looks like, what threshold makes a flag credible, what counts as flattened nuance. The rubric cannot be automated before it is written, and it cannot be written without him. This is the concrete form of the principle that engaging Mitchell is a first-step dependency, not a later review: the first shared artifact of that collaboration is the standard that everything automatable later will enforce.
+This is what the first version is really for. Version 0 has no pipeline to run structural checks against, so its evaluation is almost entirely qualitative evaluation, run by hand. Its true deliverable is therefore **the rubric itself, defined with the research reviewer** — what sound interpretation looks like, what threshold makes a flag credible, what counts as flattened nuance. The rubric cannot be automated before it is written, and it cannot be written without them. This is the concrete form of the principle that engaging the research reviewer is a first-step dependency, not a later review: the first shared artifact of that collaboration is the standard that everything automatable later will enforce.
 
 #### Success Criteria
 
@@ -986,10 +673,10 @@ This is what the first version is really for. Version 0 has no pipeline to run s
 Several decisions were deliberately set aside while this architecture was settled, so that it could be settled without waiting on them. They are recorded here so they are not lost, and so they can be entered into the project's deferred-item and open-question tracking. Where an item already carries an identifier in the project record, it is noted.
 
 - **The learning loop (S5-2).** Capture records reviewer feedback now, but how that feedback feeds back into the system is not settled. The working assumption is that it is a human act expressed as edits to lens prompts, with prompts treated as versioned, engagement-aware artifacts. The open part is how far this can become automatic rather than manual.
-- **The scope of a learned edit.** A specific sub-question of the above: when a lens prompt is revised based on what was learned in one engagement, does that revision stay scoped to that engagement, or graduate to the baseline that every future engagement starts from? This is the mechanism behind the client-facing promise that each engagement "starts smarter than the last," and it is unresolved.
+- **The scope of a learned edit.** A specific sub-question of the above: when a lens prompt is revised based on what was learned in one engagement, does that revision stay scoped to that engagement, or graduate to the baseline that every future engagement starts from? This is the mechanism by which each engagement would "start smarter than the last," and it is unresolved.
 - **The de-identification detector.** The gate's position in the pipeline is fixed, but the detector behind it is deliberately simple at first — a basic scan plus a human-confirmed checkpoint — and is expected to grow more capable over time, including across languages. How capable, and by when, is open.
 - **Authentication and authorization.** The approach is settled: identity and authorization exist as seams from Version 1, exercised on every access path but resolving trivially in this cycle — identity assumed, access always granted — with callers depending only on the abstractions. What is deferred to the platform layer is the implementation behind them: real login, the role and permission model, and per-engagement grant and revoke, none of which changes the seam's inputs (actor, engagement, action). The seam interfaces themselves are now designed — see *Identity and authorization seams* above; what remains deferred is only the policy that sits behind them.
-- **Voice calibration.** Inclusity's voice is applied at the dedicated, deferred client-facing shaping stage (not at Assemble, which is a mechanical join) — but how that calibration is expressed, and in particular how directly a non-engineer can adjust it, is undecided. This bears directly on what has been described to Inclusity about configuring the system's voice, and should be reconciled with it.
+- **Voice calibration.** The consultancy's voice is applied at the dedicated, deferred client-facing shaping stage (not at Assemble, which is a mechanical join) — but how that calibration is expressed, and in particular how directly a non-engineer can adjust it, is undecided.
 - **When structural evaluation is automated.** Version 0 has no pipeline, so its checks are manual. The point at which the structural checks become automated regression guards depends on when the pipeline itself exists, and should be settled as part of the build sequence.
 - **Lens orchestration detail.** The staged-pipeline structure is fixed, but the orchestration within it — how independent lenses in a wave are run in parallel, how findings are passed between stages — is build-out detail left for implementation.
 - **Re-deriving the build sequence (done).** The Version Roadmap below was originally sketched before this architecture was worked out. It has now been re-derived from the architecture and reconciled against the original — most notably by moving the trust-critical properties out of Version 2 and into Version 1, correcting the brief to a single projected finding set, and parking the platform layer beyond the first build cycle.
@@ -1009,13 +696,13 @@ This roadmap is derived from the architecture above: each version brings a defin
 title: "Version progression — one structure: V1 brings it online, V2–V4 refine"
 ---
 flowchart TD
-    V0["V0 · Manual Prompt Lab<br/>no pipeline — prove the thinking,<br/>and define the rubric WITH Mitchell (V0's real deliverable)"]
+    V0["V0 · Manual Prompt Lab<br/>no pipeline — prove the thinking,<br/>and define the rubric WITH the research reviewer (V0's real deliverable)"]
 
     V1["V1 · THE TRUSTWORTHY ENGINE — full spine online<br/>• scoping (engagement + actor) on every record<br/>• de-identify gate (basic scan + human checkpoint)<br/>• staged lens pipeline — 7 lenses, 6 waves<br/>• Finding with enforced evidence anchoring<br/>• brief as ONE projection (client-safe ⊆ internal)<br/>• human review + capture<br/>• structural evaluation<br/>• auth/authz SEAMS present (resolve trivially: identity assumed, access granted)"]
 
-    V2["V2 · Reliability & Refinement — same spine, components stronger<br/>• cross-language de-identification detector<br/>• multilingual fidelity (meaning preserved, not just detected)<br/>• evaluation harness + seeded set with Mitchell → recall test on sensitive flags<br/>• output comparison + per-lens prompt versioning"]
+    V2["V2 · Reliability & Refinement — same spine, components stronger<br/>• cross-language de-identification detector<br/>• multilingual fidelity (meaning preserved, not just detected)<br/>• evaluation harness + seeded set with the research reviewer → recall test on sensitive flags<br/>• output comparison + per-lens prompt versioning"]
 
-    V3["V3 · Limited Inclusity Context — same spine + one new input<br/>• small context store (framing docs, tone guide, preferred/avoided terms, rubric, sample brief)<br/>• calibrates the Objective lens + gives the client-safe brief Inclusity's actual voice"]
+    V3["V3 · Limited Inclusity Context — same spine + one new input<br/>• small context store (framing docs, tone guide, preferred/avoided terms, rubric, sample brief)<br/>• calibrates the Objective lens + gives the client-safe brief the consultancy's actual voice"]
 
     V4["V4 · Pilot-Ready — same spine, declared shippable as a narrow prototype<br/>(platform layer — real auth, per-engagement access control, shared workspaces —<br/>sits BEYOND this cycle, wrapping the engine rather than changing it)"]
 
@@ -1041,7 +728,7 @@ No app yet. You run the lens pipeline by hand on pasted, de-identified sample da
 - "do not overclaim" notes
 - human-review flags
 
-Version 0 has two deliverables, not one. The first is evidence that the lenses produce output Inclusity's people find useful, specific, and trustworthy. The second is **the evaluation rubric itself, defined with Mitchell** — what sound interpretation looks like, what threshold makes a flag credible, what counts as flattened nuance. The rubric cannot be automated before it is written, and it cannot be written without him; this is why engaging him is a first-step dependency, not a later review.
+Version 0 has two deliverables, not one. The first is evidence that the lenses produce output the consultancy's people find useful, specific, and trustworthy. The second is **the evaluation rubric itself, defined with the research reviewer** — what sound interpretation looks like, what threshold makes a flag credible, what counts as flattened nuance. The rubric cannot be automated before it is written, and it cannot be written without them; this is why engaging them is a first-step dependency, not a later review.
 
 This version is about proving the thinking, not the software.
 
@@ -1049,11 +736,11 @@ This version is about proving the thinking, not the software.
 
 #### Version 1: The Trustworthy Engine
 
-Now Doug/SMI builds the pipeline as software — not merely a UI around the task, but the engine itself: the spine end to end, scoped to engagement and actor from the first line of code.
+Now the pipeline is built as software — not merely a UI around the task, but the engine itself: the spine end to end, scoped to engagement and actor from the first line of code.
 
-Because Inclusity's team is geographically distributed, the UI must be web-based and accessible from any location without requiring local installation or network-specific access. This is a design constraint, not a future enhancement.
+The design assumes a geographically distributed consultancy team, so the UI must be web-based and accessible from any location without requiring local installation or network-specific access. This is a design constraint, not a future enhancement.
 
-Inclusity's size reinforces this. As a small firm of roughly 17 people, they have no dedicated IT team or tool administrator to maintain complex software. Human Lens must be lightweight and low-maintenance: simple to access, simple to use, and not dependent on ongoing technical babysitting. A tool that requires significant upkeep will not survive in an organization this size, no matter how good its output.
+The assumed size of the consultancy reinforces this: a small firm of roughly 17 people, with no dedicated IT team or tool administrator to maintain complex software. Human Lens must be lightweight and low-maintenance: simple to access, simple to use, and not dependent on ongoing technical babysitting. A tool that requires significant upkeep will not survive in an organization this size, no matter how good its output.
 
 What comes online here is the architecture's spine, with the trust-critical properties present but deliberately simple. Material is normalized into units; the de-identification gate runs as a basic scan plus a human-confirmed checkpoint; the seven lenses run as the staged pipeline; findings carry their evidence links, so the separation of evidence from interpretation is enforced rather than hoped for; the Discernment lens sets sensitivity flags; and Assemble produces the two layers as one projected finding set. Review and capture work, and structural evaluation comes online — because now there is a pipeline for it to check. Authentication and authorization are present here as seams, not as implementations. Every access path calls an identity seam — who is this — and an authorization seam — is this allowed — but in this cycle those seams resolve trivially: identity is assumed, and access is always granted. Callers depend only on the abstractions, so when the platform layer beyond this cycle supplies real login, roles, and per-engagement grant and revoke, it replaces what sits behind the seams without touching the call sites. The seams commit only to inputs already known — actor, engagement, and action — while all policy stays behind them. Tests stub the assumed identity and the access data, and mock the seams themselves, which proves the call sites are wired correctly long before any real policy exists.
 
@@ -1080,7 +767,7 @@ With the trust-critical properties already in place from Version 1, this version
 **Add:**
 - a stronger de-identification detector, including across languages
 - multilingual fidelity: meaning preserved across English, Spanish, and mixed input, not merely language detected
-- the evaluation harness — the seeded reference set built with Mitchell, run as regression fixtures, with sensitive-content flagging tested for recall
+- the evaluation harness — the seeded reference set built with the research reviewer, run as regression fixtures, with sensitive-content flagging tested for recall
 - comparison between AI outputs, and tooling to manage saved prompt versions per lens
 - support strength surfaced clearly — "appears in twelve comments across three teams," derived from the evidence rather than asserted as a confidence label
 
@@ -1092,17 +779,17 @@ The items the original roadmap placed here — anonymization, evidence-versus-in
 
 You are not yet building the full Inclusity Knowledge Assistant module.
 
-But Module 1 may need a small amount of reference context so its synthesis is aligned with Inclusity's language.
+But Module 1 may need a small amount of reference context so its synthesis is aligned with Inclusity's published language.
 
 For example, you might add:
-- 1–3 Inclusity framing documents
+- 1–3 published Inclusity framing documents
 - a tone guide
 - a list of preferred terms
 - a list of terms to avoid
 - a synthesis rubric
 - a sample "excellent" facilitator brief
 
-This is not yet a general searchable knowledge base. It is just enough context to make the Module 1 synthesis less generic. Concretely, this is what *calibrates* the Inclusity Objective lens — which has been running since Version 1, but against generic framing — and what gives the client-safe brief Inclusity's actual voice. The lens exists early; its calibration arrives here.
+This is not yet a general searchable knowledge base. It is just enough context to make the Module 1 synthesis less generic. Concretely, this is what *calibrates* the Inclusity Objective lens — which has been running since Version 1, but against generic framing — and what gives the client-safe brief the consultancy's actual voice. The lens exists early; its calibration arrives here.
 
 ---
 
@@ -1120,4 +807,4 @@ It can:
 - export useful drafts
 - collect reviewer feedback
 
-That is the end of the first build cycle. The platform layer — authentication, per-engagement access control, and the shared workspaces described to Inclusity — sits beyond it, wrapping this engine rather than changing it.
+That is the end of the first build cycle. The platform layer — authentication, per-engagement access control, and shared workspaces — sits beyond it, wrapping this engine rather than changing it.

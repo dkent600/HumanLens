@@ -6,10 +6,11 @@ import type { LensPipeline } from './lens-pipeline.js';
 
 // Reading a brief is an ACTOR-FACING operation — the output screen's choice of
 // which layer to view — so it is an authorization call site, the one that carries
-// authz's real future weight (Maria may see the client-safe layer; the facilitator
-// and Mitchell the internal one). Per the architecture's "engine is self-protecting"
-// rule, the check lives HERE, not in the route: BriefService asks the authorization
-// seam at its own boundary so the decision holds whatever calls the engine.
+// authz's real future weight (the voice reviewer may see the client-safe layer; the
+// facilitator and the research reviewer the internal one). Per the architecture's
+// "engine is self-protecting" rule, the check lives HERE, not in the route: BriefService
+// asks the authorization seam at its own boundary so the decision holds whatever calls
+// the engine.
 //
 // In V1 the seam always allows, but the deny branch is real, first-class, and tested
 // (mock the seam to deny → this refuses to synthesize). `synthesize` / `assembleBrief`

@@ -1,4 +1,7 @@
-# Build Context (SMI — Module 1 build workstream)
+# Build Context (Module 1 build workstream)
+
+This is a self-directed project modeled on the published practice of Inclusity, an
+existing DEI consultancy. Inclusity did not commission it and does not use it.
 
 Operational memory for the chat that owns `build_approach.md`. This file is for
 resuming cleanly across chats/containers. It is NOT the design deliverable —
@@ -6,8 +9,8 @@ resuming cleanly across chats/containers. It is NOT the design deliverable —
 rules here.
 
 ## What this workstream is
-The engineering/architecture side of Human Lens (SMI's AI-assisted qualitative
-synthesis tool for Inclusity). It designs and captures the build, starting with
+The engineering/architecture side of Human Lens (an AI-assisted qualitative
+synthesis tool). It designs and captures the build, starting with
 Module 1, the Listening Brief. Doug engineers; Claude is architect/thinking
 partner and the writer of `build_approach.md`.
 
@@ -18,18 +21,9 @@ partner and the writer of `build_approach.md`.
   Reference-only elsewhere. Architecture (`build_approach.md`) wins on conflict.
 - `build_context.md` (this file) — written ONLY by this build chat.
 - `identification_workflow.md` — written ONLY by this build chat. Boundary-spanning
-  workflow spec (Inclusity's process + the Inclusity↔Human Lens contract). Owns
-  the Inclusity-side process and the contract; defers to `build_approach.md` on
+  workflow spec (the consultancy's process + the consultancy↔Human Lens contract). Owns
+  the consultancy-side process and the contract; defers to `build_approach.md` on
   Human Lens internals. Reference-only elsewhere.
-- `identification_questions_for_inclusity.md` — written ONLY by this build chat.
-  Derived artifact: the `identification_workflow.md` open questions translated into
-  a plain-language conversation guide for Doug to take to Maria/Mitchell. Outreach-
-  facing (no build jargon); not a durable spec — refresh if the open questions change.
-- `AI_Development_Plan.md` (the proposal) — written ONLY by the proposal chat.
-  Reference-only here; never edit it.
-- `SMI_Project_Context.md` (project source of truth) — written/maintained by the
-  proposal chat. Reference-only here. Build-side changes are handed to Doug as
-  prompts to run in the proposal chat — never edited from here.
 - Enforcement is by file, not chat name: each file says who may edit it; a chat
   only edits the file given to it as its working copy. Doug is the only human in
   all chats.
@@ -41,10 +35,8 @@ partner and the writer of `build_approach.md`.
   container is ephemeral and can reset).
 - Match the doc's existing voice; avoid generic AI/DEI language; preserve the
   "AI surfaces, humans decide" framing throughout.
-- House style: "Sasha Markova Inc." (no comma); singular they/them for everyone;
-  "first version" not "first MVP"; full name + title at first reference, first
-  name after. The word "prompts" must not appear in the client-facing proposal
-  (it is fine in the internal build doc).
+- House style: singular they/them for everyone; "first version" not "first MVP";
+  full name + title at first reference, first name after.
 - **Lens validation method (each lens, on going real).** Fake/unit tests cover only shape and
   mechanics (a finding has the right structure; the seam behaves) — they CANNOT establish whether
   the model surfaces the right *meaning*, which is model judgment. Correctness of meaning is
@@ -125,16 +117,16 @@ partner and the writer of `build_approach.md`.
   proceeds as though it hadn't.
 
 ## State of `build_approach.md` (as of last good edit)
-- ~1042 lines. **Reorganized into three Parts** under the title (Option A
-  leveling): **Part 1 · The Case** (Why This Plan Fits SMI; Module Development
+- **Reorganized into three Parts** under the title (Option A
+  leveling): **Part 1 · The Module Plan** (Module Development
   Plan; Lens Architecture Across Modules) · **Part 2 · The Build — Module 1** (The
   Seven Lenses; System Architecture) · **Part 3 · The Roadmap — Module 1** (Version
   Roadmap). Front matter is **"## How to Read This Document"** only (Terminology
-  eliminated, see below); the six content sections demoted to `###`, subsections to
+  eliminated, see below); the content sections demoted to `###`, subsections to
   `####`, with one `#####` (Client-facing shaping, under the brief §).
 - **"## How to Read This Document"** defines the recurring terms once, up front, in
   in order: **Client** (the
-  organization Inclusity serves in an engagement; never a user of the system) →
+  organization the consultancy serves in an engagement; never a user of the system) →
   **Lens** (a distinct
   prompt and response section in one AI pass — where the AI is used) → **Module** (a
   self-contained analysis structured as a pipeline of functional stages, one of
@@ -146,9 +138,9 @@ partner and the writer of `build_approach.md`.
   Openings; only Evidence reads the units, later waves read earlier waves' findings
   from one shared pool; units stay in scope as anchor targets; lenses in a wave run
   in parallel; waves are NOT stages) → **Gate** (a stage material must clear; the
-  de-identification gate — de-id proper is upstream at Inclusity, the gate verifies)
-  → **Brief** (a module's deliverable to Inclusity in two **types**: **internal
-  brief** = the complete candid finding set, for facilitator + Dr. Campbell;
+  de-identification gate — de-id proper is upstream at the consultancy, the gate verifies)
+  → **Brief** (a module's deliverable to the consultancy in two **types**: **internal
+  brief** = the complete candid finding set, for facilitator + the research reviewer;
   **client-safe brief** = the cleared subset shown to the client, a pure projection
   client-safe ⊆ internal, never a rewrite, the exported deliverable) → **Promotion** (clearing a finding into the client-safe brief — held by default;
   cleared only by being affirmatively promoted and not held back by sensitivity;
@@ -230,22 +222,18 @@ partner and the writer of `build_approach.md`.
 ## State of `identification_workflow.md` (new — boundary-spanning workflow)
 - Created this session. Holds the end-to-end identification workflow as a TARGET
   model + open questions — NOT a record of Inclusity's actual practice (unmapped).
-- Organizing principle: **re-identification belongs to Inclusity**, via a key held
+- Organizing principle: **re-identification belongs to the consultancy**, via a key held
   OUTSIDE Human Lens; Human Lens stays key-less. Refined guarantee: "Human Lens
   cannot re-identify" (precise) replaces the earlier over-broad "no one ever."
-- Pseudonym (`speaker_token`) reframed as Inclusity-supplied/controlled, carried by
+- Pseudonym (`speaker_token`) reframed as consultancy-supplied/controlled, carried by
   Human Lens (used internally for source relationships, emitted in output so
-  Inclusity can map back). PROPOSED, pending open questions.
+  the consultancy can map back). PROPOSED, pending open questions.
 - Gate's job restated: confirm content is clean AND the pseudonym is opaque (reject
   self-identifying "pseudonyms"). Detector tech (the "stack") still TBD — settle
   AFTER this workflow.
-- Open questions for Inclusity (Maria/Mitchell) are load-bearing; the gating one is
-  what participants were promised re: confidentiality/re-identification.
+- The open design questions are load-bearing; the gating one is what participants
+  would be promised re: confidentiality/re-identification.
 - Working copy in `/mnt/user-data/outputs/identification_workflow.md`.
-- DERIVED ARTIFACT: `identification_questions_for_inclusity.md` — the open questions
-  as a plain-language conversation guide for Doug → Maria/Mitchell (framing to open
-  with, 5 question groups, framing to close). The participant-promise question is the
-  load-bearing one. Can be recast as an email or split per-person on request.
 
 ## State of `build_implementation.md` (new — implementation design)
 - Owner banner, framing header (authority = `build_approach.md`; this doc is
@@ -257,7 +245,7 @@ partner and the writer of `build_approach.md`.
 - STACK NOW LARGELY DECIDED — full detail under "## Locked stack & implementation
   decisions" below. In brief: TypeScript full-stack; Aurelia 2 frontend; Fastify +
   Awilix HTTP/service layer; persistence mocked behind a repository seam (in-memory);
-  export via `docx`. STILL TBD: only the de-id detector (parked pending Inclusity).
+  export via `docx`. STILL TBD: only the de-id detector (parked; not yet decided).
 - A **"### Proposed topology"** subsection is embedded: one fenced ```mermaid
   block showing what-runs-where + payload flow. Framed as proposed/illustrative;
   product boxes are TBD, while the architecture-level facts it depicts are locked
@@ -340,19 +328,19 @@ partner and the writer of `build_approach.md`.
   mode is silence, not exposure. (Surfaced by the V1 slice plan; model the
   disposition so "held by default" and client-safe-outside-internal-is-impossible
   are both obvious in the type — e.g. a binary held / cleared, not a 3-value enum.)
-- Human review by 3 actors (facilitator; Mitchell — internal brief vs evidence;
-  Maria — client-safe voice). Rating signals: useful / generic / overreaching /
+- Human review by 3 actors (facilitator; the research reviewer — internal brief vs
+  evidence; the voice reviewer — client-safe voice). Rating signals: useful / generic / overreaching /
   missing nuance / unsafe. Capture keys edits+signals to finding+lens+unit,
   engagement/actor-scoped; keeps learning (patterns), not raw voices.
 - Evaluation = two kinds. STRUCTURAL (automated invariants: anchoring,
   projection integrity, sensitivity populated + gate enforced, language tagged /
   no dropped units, subtheme hierarchy, capacity) — regression guards once the
-  pipeline exists. QUALITATIVE (Mitchell's rubric, expressed via the rating
+  pipeline exists. QUALITATIVE (the research reviewer's rubric, expressed via the rating
   signals; capture and eval are the same data). Criterion 7 (sensitive flagging)
   gets a stricter RECALL regime: seeded known-sensitive cases + conservative
   bias (when in doubt, flag). Seeded reference set (sensitive, bilingual,
-  contradictions) built with Mitchell = regression fixtures. V0's true
-  deliverable is the rubric, co-defined with Mitchell.
+  contradictions) built with the research reviewer = regression fixtures. V0's true
+  deliverable is the rubric, co-defined with the research reviewer.
 - Re-derived build sequence: V0 prove the thinking + the rubric (manual);
   V1 "The Trustworthy Engine" (spine in code; trust properties present but
   simple); V2 reliability & refinement (stronger de-id, multilingual fidelity,
@@ -381,7 +369,7 @@ partner and the writer of `build_approach.md`.
   this cycle always allows; test by MOCKING the seam to return deny and asserting
   the call site refuses to proceed.
   (4) `action` = structured identifier (not free string), expressive enough for
-  BRIEF-SCOPED READ (Maria→client-safe; facilitator/Mitchell→internal), the most
+  BRIEF-SCOPED READ (voice reviewer→client-safe; facilitator/research reviewer→internal), the most
   consequential authz in the system; action set NOT enumerated now (over-design
   trap).
   Call sites at ACTOR-INITIATED boundaries only — Intake; brief view/export;
@@ -402,7 +390,7 @@ partner and the writer of `build_approach.md`.
   `build_approach.md`'s seam subsection is currently silent on web-vs-engine
   placement — DONE: reconciled in the seam subsection (a "Where each seam is
   invoked" paragraph now states identity-at-web / authz-at-engine, self-protecting).
-- Voice calibration design constraint (from A2): a single, swappable voice-
+- Voice calibration design constraint: a single, swappable voice-
   configuration source applied at the dedicated, deferred client-facing shaping
   stage (not Assemble), so self-serve voice editing later is a UI over an existing
   seam — not a rebuild.
@@ -651,18 +639,8 @@ invariants above). The whole project is the **case study**; its first built vers
   not the parse/guard/refusal/transport handling). Backend 92→103 (+11) green; frontend 19
   untouched; repo-wide 111→122; lint/build clean. Recorded in build_implementation.md →
   "Lens↔model contract." The server goes real only once ALL lenses are defensive.
-- **Still open (stack):** only the **de-identification detector** — parked pending the
-  Inclusity conversation (see queue + Open / deferred).
-
-## Handoff decisions (locked)
-- A1 access control: PHASE IT — full per-engagement access model arrives as the
-  tool moves from pilot to firm-wide; proposal reframes accordingly.
-- A2 voice: SOFTEN — Maria reviews voice, SMI recalibrates; self-serve voice is a
-  clearly-intended later option (pilot designed so it's not hard to add later).
-- A3 "starts smarter than the last": tied to open S5-2; don't harden.
-- A4: verify bios/attributed quotes against the live Inclusity site.
-- A5: optional — soften the "twenty minutes" performance number.
-- B1 (context doc): module numbers — William White 7→8, Terrance Collins 6→7.
+- **Still open (stack):** only the **de-identification detector** — parked; not yet
+  decided (see queue + Open / deferred).
 
 ## Open / deferred (resume triggers)
 - **✅ ADOPTED 2026-07-12 — LLM voice-processing completeness. Design of record now in `build_approach`
@@ -674,8 +652,8 @@ invariants above). The whole project is the **case study**; its first built vers
   fifth); the cross-voice **cited-or-residual** audit. Unparked by **F1-a 50/50 real-model totality** (below).
   Committed FIRST implementation task: the **fake-empty-drop seam fix** (surface `stopReason`/status; stop
   collapsing refusal → `{text:''}`). STILL OPEN under adoption (adoption did not answer these): **O-1..O-4**
-  (Item 4c) and the **Mitchell values-review** (does non-retryable answered-empty match Inclusity's stance on
-  silence). The framing below (challenge / requirement / consequence / two forms) is retained as the problem
+  (Item 4c) and the **research-reviewer values-review** (does non-retryable answered-empty match the
+  consultancy's stance on silence). The framing below (challenge / requirement / consequence / two forms) is retained as the problem
   statement the adopted design answers.
   - *The challenge (universal).* Any LLM call can silently fail to process a voice it was given —
     the model may emit nothing for an input it received. This applies to **every LLM call in the
@@ -705,7 +683,7 @@ invariants above). The whole project is the **case study**; its first built vers
     design was reached (cold cross-family derivation, adversarial review, traceability audit, validators,
     real-model falsifiers); the live design of record is in `build_approach` + `build_implementation`. Items
     are preserved as the reasoning/validation trail, NOT pending decisions. Two things stay OPEN under adoption:
-    O-1..O-4 (Item 4c) and the Mitchell values-review. (Prior header: "PROPOSED — CONVERGED BETWEEN CHATS —
+    O-1..O-4 (Item 4c) and the research-reviewer values-review. (Prior header: "PROPOSED — CONVERGED BETWEEN CHATS —
     AWAITING DOUG"; superseded by adoption.)**
     - *GATE (Item 8) — pending external evaluation.* Doug intends to subject this converged package to
       stronger independent evaluation (possibly a different model family / other means) BEFORE approving
@@ -717,11 +695,11 @@ invariants above). The whole project is the **case study**; its first built vers
         (a voice provably covered that surfaced nothing) with C's ≥1-per-voice invariants: those invariants
         CLOSE that middle state for these two lenses (Listening: survives only for non-authored structural
         emptiness; Human Meaning: never), and the text must present this as a DERIVATION from each lens's
-        contract, not an exception to A — else A and C read as contradictory to a careful reader (Mitchell).
+        contract, not an exception to A — else A and C read as contradictory to a careful reader (the research reviewer).
       - **1b** — the "residual as facilitator-facing signal / product feature" framing (Edit D) stays in
-        internal design docs ONLY; it must not migrate into AI_Development_Plan.md or client-facing material
-        without separate Doug approval after the mechanism exists and has been seen working (cf. S4-A/S4-C
-        rework + client-facing language discipline).
+        internal design docs ONLY; it must not migrate into client-facing material
+        without separate Doug approval after the mechanism exists and has been seen working (cf. the
+        client-facing language discipline).
     - *Item 1 — Edit A (proposed, not landed).* Completeness = accounting property, guaranteed in code,
       never in a prompt; every voice ends in an explicit terminal state, matched by the orchestrator, never
       inferred from the model's claim to be thorough. **TERMINAL-STATE COUNT — resolved (converged both chats)
@@ -755,7 +733,7 @@ invariants above). The whole project is the **case study**; its first built vers
       "Accounted for" is the universal invariant; ≥1-per-voice is a lens-DERIVED strengthening, never imposed on
       cross-voice lenses; future lenses declare their invariant at design time. Must include the 1a reconciliation.
       Spanish bullet: proposed SPLIT — completeness half folds into the general structural check (parenthetical
-      trace that it subsumes the multilingual case, so the client commitment stays easy to point to);
+      trace that it subsumes the multilingual case, so the multilingual requirement stays easy to point to);
       translation-fidelity half → qualitative evaluation. build_implementation companion (if approved): under any
       batched mechanism, ≥1-per-voice contracts are a termination PRECONDITION for gap-retry (a legitimately
       silent voice is otherwise indistinguishable from a drop; retries never converge).
@@ -931,7 +909,7 @@ invariants above). The whole project is the **case study**; its first built vers
         **Why the owner-chat's initial "prohibit" was wrong:** it proved arbitrariness and then slid to exclusion
         without justifying the step — arbitrary selection is a reason for LOW CONFIDENCE, not exclusion, and the
         system's posture is "AI surfaces, humans decide" (the residual makes exactly this trade). Also, a declared
-        list can only find what Inclusity already thought to ask about; the absence no human anticipated is the
+        list can only find what the consultancy already thought to ask about; the absence no human anticipated is the
         highest-value case if it lands. The three real failure modes that justified *structure* rather than
         prohibition: false-by-construction absences, absence as smuggled prescription (the model's frame quietly
         becoming the facilitator's agenda), and volume dilution.
@@ -1074,7 +1052,7 @@ invariants above). The whole project is the **case study**; its first built vers
         own state, matching our reason-code call). BUT it did **NOT** independently surface our load-bearing
         arg #1 — that genuinely-empty must be **non-retryable by rule** to avoid fabrication-under-retry. So
         four-state *structure* gets outside support; our strongest *justification* did not replicate → flag as
-        possibly Claude-native, one for Mitchell/Packet B. **Caught overreach (values-relevant):** Gemini's
+        possibly Claude-native, one for the research reviewer/Packet B. **Caught overreach (values-relevant):** Gemini's
         proof-of-empty = "instruct the model to output `[]` and trust it looked" — the exact model-attestation
         trap Edit A forbids ("never inferred from the model's claim to be thorough"). Accounting stays safe
         under fan-out (the call resolved, keyed to the voice), but the *interpretation* overreaches; good
@@ -1116,7 +1094,7 @@ invariants above). The whole project is the **case study**; its first built vers
         Claude-derived-with-one-adversarial-corroboration, still 1b-gated). A8 refusal-classification brittleness
         CONFIRMS reason-code (not state) placement (misclassification costs diagnostics, never a voice). A9
         200-with-HTML-body (→ adapter totality, above). **REJECTED (with reason):** batch-reconciliation day-one
-        (A2 — contradicts deferral + two-person constraint); Toxiproxy chaos harness (A9 — over-tooling at this
+        (A2 — contradicts deferral + small-team constraint); Toxiproxy chaos harness (A9 — over-tooling at this
         scale; F1-real-provider is live-fire); auto-retry-on-ratio (re-rejected — citation-under-pressure);
         A10's "make models build a prompt-guarantee, else it's echo" settling test (epistemically backwards —
         echoing well-evidenced literature is what correct answers look like). **UNCHANGED:** four terminal
@@ -1137,7 +1115,7 @@ invariants above). The whole project is the **case study**; its first built vers
       (wall-clock a full per-voice pass under sync fan-out; pass = interactive, target single minutes).
     - *V-4 — human review (opportunistic).* 4a: ~1h with a distributed-systems/data engineer on pattern
       hygiene (idempotent keyed writes, terminal-state ledger, retry semantics) — uncorrelated priors,
-      highest signal/hour. 4b: Mitchell on the 1a readability question, once drafted text exists — the one
+      highest signal/hour. 4b: the research reviewer on the 1a readability question, once drafted text exists — the one
       qualified validator for "does A's four states + C's invariants read as coherent derivation."
     - *Excluded:* custom/fine-tuned "never-drop" model — unsolved research problem, and forbidden by the
       package's own principle (never trust model behavior as the guarantee).
@@ -1274,7 +1252,7 @@ invariants above). The whole project is the **case study**; its first built vers
         model; note all 300 calls landed answered-with-findings, so unusable/failed routing stays
         simulation-validated). The package was DECIDABLE, and **Doug adopted it 2026-07-12** — design written into
         `build_approach` + `build_implementation`; TOP-PRIORITY entry above flipped to ADOPTED; seam-fix is the
-        committed first task; O-1..O-4 + Mitchell carried open.
+        committed first task; O-1..O-4 + the research-reviewer values-review carried open.
       - *BUILD — fake-empty-drop seam fix LANDED 2026-07-12 (the committed first task).* Seam now
         `complete(...) → {text, stopReason?, httpStatus?}`; `AnthropicLlmProvider` passes `stop_reason` through and
         the `refusal → {text:''}` collapse is REMOVED (the deliberate reversal); `routeLlmResponse()` does the G-1
@@ -1349,7 +1327,7 @@ invariants above). The whole project is the **case study**; its first built vers
         malformed/prose on a natural finish now → delivered-but-unusable (truthful accounting) rather than a silent
         `[]`; `Lens.run()` uses an ephemeral in-memory ledger, the eval/real path passes a durable Sqlite one.
         **Cardinality CONFIRMED — no cap** (owner-chat held the commit to check): multiple findings per unit
-        (Listening's splitting rule, `build_approach` L577, the u6 case) and multiple noticings per voice (Human
+        (Listening's splitting rule, `build_approach` → "The Listening Lens", the u6 case) and multiple noticings per voice (Human
         Meaning) both still supported; the `localIndex` suffix carries them. Human Meaning's documented cap remains
         one *unit anchor per finding*, not one finding per voice — not conflated. Cross-source support correctly
         moved to the Aggregate wave (Listening is per-voice now; recurrence was always Culture Pattern's job).
@@ -1361,7 +1339,7 @@ invariants above). The whole project is the **case study**; its first built vers
         property suite. **26 findings for 25 voices — the cardinality question settled behaviorally:**
         `listening:6-0` ("The new onboarding process is a real improvement") and `listening:6-1` ("the third-floor
         kitchen has been out of order for weeks") both anchor eval-u6, so the structural splitting rule
-        (`build_approach` L577) survived the per-voice rewiring, with spans correctly trimmed (the ", and"
+        (`build_approach` → "The Listening Lens") survived the per-voice rewiring, with spans correctly trimmed (the ", and"
         connective dropped, casing untouched) per "the surfaced *span*, not necessarily the whole unit." The
         commit was held on exactly this question; now demonstrated, not asserted. **Discipline, not just
         capability:** only the genuinely-unrelated pair split — u15 (three sentences, one bound causal arc), u24
@@ -1968,8 +1946,8 @@ invariants above). The whole project is the **case study**; its first built vers
   ("starts smarter than the last"). Unresolved.
 - De-identification detector sophistication (gate position fixed).
 - Voice-calibration mechanism (single-source constraint noted above).
-- **Human Meaning — interpretive-depth calibration (eval-rubric work w/ Maria [voice-fidelity]
-  + Mitchell [rubric]; NOT a code matter).** First real-model run (18-unit eval) confirmed the
+- **Human Meaning — interpretive-depth calibration (eval-rubric work w/ the voice reviewer
+  [voice-fidelity] + the research reviewer [rubric]; NOT a code matter).** First real-model run (18-unit eval) confirmed the
   mechanics (single-unit anchors, translation, silence, per-voice multi-noticing) but surfaced
   the live frontier — *how much* Meaning should read into *thin* material:
   - *Depth on thin utterances.* From near-empty voices ("things are fine, I guess"; "No
@@ -2032,7 +2010,7 @@ invariants above). The whole project is the **case study**; its first built vers
   - *"n/a" boundary — RESOLVED (surface).* Any authored token, however brief (n/a, idk, no comment, a
     bare ".") surfaces — the bar is "did the person author an utterance?", drop = non-authored
     structural emptiness only (build_approach L573 rewritten to this general framing; auto-fill is
-    irrelevant under the Inclusity data contract — every unit is a real human voice — an ingestion
+    irrelevant under the consultancy's data contract — every unit is a real human voice — an ingestion
     concern if ever). **LANDED (in code): Listening surfaces authored tokens.** Drop
     point confirmed *prompt-side* — the lens code only drops empty/whitespace (kept "n/a"); the
     model dropped it solely because the system prompt named "a pure form-artifact" contentless
@@ -2060,14 +2038,14 @@ invariants above). The whole project is the **case study**; its first built vers
   - **Roles vs rights are two layers.** A role (facilitator, voice-reviewer,
     research-reviewer, admin) is a label; rights (read, write/contribute, promote,
     export, grant) are capabilities; a role MAPS to a right-set (policy). "Facilitator"
-    has no inherent essence — it means its rights and nothing else. Maria/Mitchell are
-    distinct REVIEWER roles, NOT "global facilitators" (keep the three-actor review
+    has no inherent essence — it means its rights and nothing else. The voice reviewer and the
+    research reviewer are distinct REVIEWER roles, NOT "global facilitators" (keep the three-actor review
     roles distinct).
   - **Assignment primitive = (actor, role, engagement)** — single-target (Option A,
     chosen for SRP). An actor's reach over engagements is the UNION of their
     assignments. "Multiple-but-not-all engagements" = several engagement-scoped
     assignments (no stored set). An assignment may instead carry a broader scope
-    (org / global) for genuinely-broad roles (e.g. Maria global voice-reviewer).
+    (org / global) for genuinely-broad roles (e.g. a global voice reviewer).
   - **Group senses:** the *derived* group (an actor's reachable engagements) is just
     the union — free, always consistent, never materialized; a *named/managed* group
     (e.g. "the Acme account" = N engagements, grant/revoke as a unit) is a stored
@@ -2081,7 +2059,7 @@ invariants above). The whole project is the **case study**; its first built vers
     scoping):** isolation is engagement-level; `actor` scopes provenance + action
     authorization, NOT a read partition within an engagement. Any actor authorized on
     an engagement reads that engagement's brief (shared-workspace review: facilitator /
-    Mitchell / Maria share one brief). Repo correctly keys reads by engagement; no
+    research reviewer / voice reviewer share one brief). Repo correctly keys reads by engagement; no
     per-actor read isolation within an engagement in V1. This data-level sharing is
     the V1 half of the platform's deferred **shared workspaces** — the engine enforces
     who-shares-what now; real accounts + workspace machinery come with the platform
@@ -2112,8 +2090,8 @@ invariants above). The whole project is the **case study**; its first built vers
 - Flagged-unit resolution policy (intake): what "resolve a flagged unit" should do is
   unbuilt — both candidates edge into parked de-id policy (human override-clear via the
   un-routed `recordHumanDecision`; correct-and-rescan, which the surface doesn't support:
-  no content-update op, `scanPending` only processes `pending`). Parked with the Inclusity
-  conversation.
+  no content-update op, `scanPending` only processes `pending`). Parked; not yet
+  decided.
 - Detector flag-reasons (intake): the gate discards `DeidDetector`'s `DeidFinding[]`, so
   "why was this flagged" can't be surfaced; would need the gate to persist them. Parked
   with the detector.
@@ -2270,12 +2248,12 @@ cited-or-residual audit unchanged — they shrink and purify what reaches the re
 ## Queued next steps (immediate)
 Stack decisions from this session now live under "## Locked stack & implementation
 decisions" above. Genuinely-open work remaining:
-1. Identification workflow: confirm the open questions with Inclusity (Maria/
-   Mitchell) — esp. what participants were promised re: re-identification — then
+1. Identification workflow: settle the open design questions — esp. what
+   participants would be promised re: re-identification — then
    firm up the `identification_workflow.md` model from TARGET to agreed.
-2. De-identification gate STACK — EXPLORED, now PARKED pending the Inclusity
-   conversation (gate strength depends on how thorough Inclusity's upstream manual
-   de-id is). Leaning: a layered detector behind ONE swappable interface — L1
+2. De-identification gate STACK — EXPLORED, now PARKED; not yet decided
+   (gate strength depends on how thorough a consultancy's upstream manual
+   de-id would be). Leaning: a layered detector behind ONE swappable interface — L1
    regex/patterns (structured identifiers + the pseudonym-opacity check), L2 a
    LOCAL TS NER lib (PII-PALADIN / openredaction style, offline), recall-biased +
    human checkpoint; LLM pass as an OPTIONAL reviewer-assist on flagged units only;
@@ -2289,8 +2267,7 @@ decisions" above. Genuinely-open work remaining:
    tool). Nothing recorded in `build_implementation.md` yet.
 3. Reconcile docs to the re-identification model once agreed: `speaker_token` def
    in `build_approach.md`; topology framing line in `build_implementation.md`
-   (add "within Human Lens"); locked de-id entry in `build_context.md`; proposal
-   prompt for precise confidentiality language.
+   (add "within Human Lens"); locked de-id entry in `build_context.md`.
 4. Seam IMPLEMENTATION shape against the settled signatures: exact decision-object
    fields; where identity is resolved/threaded; the deny-path test scaffolding.
 5. Lens orchestration detail (parallelism within a wave, finding-passing between
@@ -2333,7 +2310,7 @@ decisions" above. Genuinely-open work remaining:
    Signature ≠ contract (one interface's inputs/return vs. a whole boundary's agreed
    shapes), so this is not a vocabulary collision: "contract" is precise, idiomatic
    jargon, kept on the same basis as "web layer" / "enforcement layer." No sweep.
-   (The L21–22 "Inclusity↔Human Lens contract" is a third, process-agreement sense —
+   (The "consultancy↔Human Lens contract" under File ownership is a third, process-agreement sense —
    also kept.)
 9. **Human Meaning — real-model review run (DONE; reviewed).** Ran `npm run eval -- meaning` on
    the u0–u24 fixture (24 findings). OUTCOME: coverage confirmed (all eight surfaced on their clean
@@ -2345,5 +2322,4 @@ decisions" above. Genuinely-open work remaining:
    behavioral miss the tests could not.
 
 ## Environment
-VSCode on Windows. (Pandoc + MiKTeX / LuaLaTeX / EB Garamond is the *proposal's*
-build pipeline; `build_approach.md` may get its own output setup later if needed.)
+VSCode on Windows. (`build_approach.md` may get its own output setup later if needed.)

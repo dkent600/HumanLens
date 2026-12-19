@@ -12,10 +12,11 @@ import type { Wave, Lens } from './lens.js';
 import { toPromptFinding } from './prompt-projection.js';
 
 // The Inclusity Objective Lens — the first lens in the Interpret wave: "why does
-// this matter for Inclusity's work?" It maps what earlier waves found onto
-// Inclusity's objectives (the climate-survey domains and the PROSCI/ADKAR change
+// this matter for the consultancy's work?" It maps what earlier waves found onto
+// the consultancy's objectives (the climate-survey domains and the PROSCI/ADKAR change
 // vocabulary). It is one half of the cross-module shared core (Objective +
-// Discernment) that keeps the whole system Inclusity-specific rather than generic.
+// Discernment) that keeps the whole system specific to the practice it is modeled on
+// rather than generic.
 //
 // Its real dependency is the AGGREGATE wave: it interprets the patterns and
 // tensions those lenses surfaced. Structurally its prior-findings snapshot is
@@ -26,7 +27,7 @@ import { toPromptFinding } from './prompt-projection.js';
 // build through the factory (support derived, anchoring enforced).
 //
 // The objective context it calibrates against is a PLACEHOLDER in V1 — the real
-// Inclusity objectives (survey domains + ADKAR values) arrive with the V3 context
+// objectives (survey domains + ADKAR values) arrive with the V3 context
 // work. The frame's shape is wired through the prompt now so the Interpret wave is
 // proven structurally; its values are filled later. Disposition stays HELD —
 // promotion is Discernment's job. Finding ids are deterministic (`objective:0`, ...).

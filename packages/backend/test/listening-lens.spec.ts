@@ -203,7 +203,7 @@ describe('Listening lens — real-model output: tolerant parse + anchoring on th
   });
 
   it('emits MULTIPLE findings for ONE voice when the speaker bound two unrelated things (the split rule, u6)', async () => {
-    // build_approach.md L577: two genuinely unrelated things in one comment -> two findings.
+    // build_approach.md, "The Listening Lens": two genuinely unrelated things in one comment -> two findings.
     // Per-voice fan-out imposes NO one-finding cap: both candidates cite this voice's unit
     // and both surface, id-suffixed past :0, each anchored to that same single unit.
     const oneUnit = [clearedUnit('u1', 'spk-a')];

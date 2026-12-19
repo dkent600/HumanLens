@@ -119,7 +119,7 @@ export interface UnitSubmission {
   readonly sourceRef: string;
   /** Position of this unit within its source. */
   readonly position: number;
-  /** Opaque, Inclusity-assigned source token — never self-identifying. */
+  /** Opaque, consultancy-assigned source token — never self-identifying. */
   readonly speakerToken: string;
 }
 

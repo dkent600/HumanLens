@@ -1,6 +1,6 @@
 // The de-identification detector — the gate's scanner. This is ONE swappable
-// interface behind which the real detector is deliberately PARKED (pending the
-// Inclusity conversation). The case-study stub resolves trivially and is
+// interface behind which the real detector is deliberately PARKED (not yet
+// decided). The case-study stub resolves trivially and is
 // configurable; a real detector (incl. cross-language) drops in here without
 // changing the gate or its position in the pipeline.
 

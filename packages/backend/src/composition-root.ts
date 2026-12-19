@@ -19,8 +19,8 @@ import { LensPipeline } from './engine/lens-pipeline.js';
 
 /** The single assumed actor for V1 (no sign-in yet). */
 export const ASSUMED_ACTOR: Actor = {
-  id: 'actor:inclusity-staff',
-  displayName: 'Inclusity Staff',
+  id: 'actor:consultancy-staff',
+  displayName: 'Consultancy Staff',
 };
 
 export interface AppContainer {
